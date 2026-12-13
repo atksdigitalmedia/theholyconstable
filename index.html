@@ -4,362 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Holy Constable</title>
-<meta name="claude:search" content="Author website for a five-book historical fiction series set in fourteenth-century Portugal. Visitors see the three book covers, read each book's description, follow a timeline of the years the series covers, learn how the novels are drawn from medieval chronicles, and join a readers' email list. Dark candlelit design with gold capitals, like a book series landing page.">
 <meta name="description" content="The Holy Constable: five novels on the life of Saint Nuno Álvares Pereira and the Portuguese crisis of 1383 to 1385, written close to the chronicles of Fernão Lopes. By Guilherme Nunes.">
-<meta property="og:title" content="The Holy Constable, a series by Guilherme Nunes">
-<meta property="og:description" content="Five novels on the life of Saint Nuno Álvares Pereira, drawn from the chronicles of medieval Portugal.">
-<meta property="og:image" content="img/social.jpg">
+<link rel="canonical" href="https://theholyconstable.vercel.app/">
+<meta property="og:title" content="The Holy Constable">
+<meta property="og:description" content="The Holy Constable: five novels on the life of Saint Nuno Álvares Pereira and the Portuguese crisis of 1383 to 1385, written close to the chronicles of Fernão Lopes. By Guilherme Nunes.">
+<meta property="og:image" content="https://theholyconstable.vercel.app/img/social.jpg">
+<meta property="og:url" content="https://theholyconstable.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317120d'/%3E%3Cpath d='M14 5h4v8h8v4h-8v10h-4V17H6v-4h8z' fill='%23d6b06a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2315110c'/%3E%3Cpath d='M14 5h4v8h8v4h-8v10h-4V17H6v-4h8z' fill='%23d8b26a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<meta name="claude:search" content="Author website for a five-book historical fiction series set in medieval Portugal. Readers browse the books, the history, a reader’s companion with a family tree and map, and join a mailing list. Dark candlelit pages with gold capitals and parchment reading sections.">
 <style>
-/* Plan: one candlelit night palette in both themes, taken from the covers. Stone-dark ground, oxblood bands from the banner's cross, gilt for lettering. Cinzel echoes the cover titling; EB Garamond for reading. The triptych of covers is the one bold thing. */
-:root{color-scheme:dark;--night:#17120d;--ox:#3a1013;--ox2:#2a0c0e;--gold:#d6b06a;--gilt:linear-gradient(180deg,#f6dea4 0%,#d3a656 55%,#8f6428 100%);--vel:#ece2cc;--mute:#b9aa8c;--line:#4a3a26;--red:#b33a2e}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:var(--vel);font:18px/1.65 "EB Garamond",Garamond,"Times New Roman",serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:.02em}
-a{color:var(--gold)}img{max-width:100%;height:auto;display:block}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:2px;font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.06em;text-decoration:none;border:1px solid var(--gold);color:var(--gold);background:transparent}
-.btn.fill{background:var(--gilt);color:#24180b;border-color:#c99d4f}
-.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #f6dea4;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hero{position:relative;min-height:min(92vh,900px);display:grid;align-items:end;overflow:hidden;background:var(--night)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 28%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,12,.96) 0%,rgba(21,17,12,.82) 34%,rgba(21,17,12,.2) 68%,rgba(21,17,12,.05) 100%),linear-gradient(0deg,var(--night) 0%,rgba(21,17,12,0) 30%)}
+.hero .in{position:relative;z-index:1;max-width:1240px;margin:0 auto;width:100%;padding:clamp(96px,14vh,160px) max(5vw,16px) clamp(150px,18vw,230px)}
+.hero h1{font-size:clamp(46px,8vw,104px);font-weight:700;max-width:7.5em;filter:drop-shadow(0 3px 14px rgba(0,0,0,.7))}
+.hero .lede{font-size:clamp(19px,1.9vw,23px);max-width:29em;margin:24px 0 8px;text-shadow:0 1px 12px #000}
+.hero .by{color:var(--mute);font-style:italic;margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.hero::after{background:linear-gradient(0deg,var(--night) 8%,rgba(21,17,12,.86) 48%,rgba(21,17,12,.25) 100%)}.hero .bg{object-position:62% 20%}.hero .in{padding-top:46vh}}
+.shelf{position:relative;z-index:2;margin:clamp(-200px,-15vw,-110px) auto 0;max-width:820px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:end}
+.shelf a{display:block;box-shadow:0 34px 60px -22px #000,0 0 0 1px rgba(216,178,106,.25);border-radius:2px;transition:transform .3s}
+.shelf a:hover{transform:translateY(-6px)}
+.shelf a:nth-child(2){margin-bottom:24px}
+.intro{text-align:center}
+.intro p{font-size:clamp(20px,2vw,25px);max-width:32em;margin:0 auto;color:#e9d8b6}
+.intro p span{display:block;margin-top:14px;font-size:18px;color:var(--mute);font-style:italic}
+#books{padding:0}
+.rung{position:relative;overflow:hidden;background:var(--tone);border-top:1px solid rgba(216,178,106,.18)}
+.rung .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;filter:saturate(.85)}
+.rung::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--tone) 18%,rgba(0,0,0,.25) 100%),radial-gradient(50% 70% at 18% 60%,var(--glow),transparent 70%)}
+.rin{position:relative;z-index:2;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.rung .cov img{box-shadow:0 30px 50px -20px #000,0 0 0 1px rgba(255,255,255,.12);border-radius:2px}
+.rung .kicker{color:var(--acc)}.rung .kicker span{color:var(--mute);letter-spacing:.04em;margin-left:10px}
+.rung h3{font-size:clamp(32px,4.4vw,56px)}.rung h3 a{color:var(--ink);text-decoration:none}
+.rung .hook{font-size:clamp(20px,2.1vw,26px);font-style:italic;color:#f1dfb8;max-width:26em;margin:18px 0 26px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.tag{font-size:17px;color:var(--mute);font-style:italic;margin:0}.tag b{font-style:normal;font-weight:500;color:var(--ink)}
+@media(max-width:640px){.rin{grid-template-columns:minmax(0,1fr)}.rung .cov{max-width:200px}}
+.laters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.later{padding:clamp(36px,5vw,64px) max(5vw,16px);border-right:1px solid var(--line);background:var(--night2)}
+.later:last-child{border-right:0}
+.later p{max-width:30em}.later .kicker span{color:var(--mute);letter-spacing:.04em;margin-left:10px}
+@media(max-width:700px){.laters{grid-template-columns:minmax(0,1fr)}.later{border-right:0;border-bottom:1px solid var(--line)}}
+.teaser .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);position:relative;z-index:1}
+.teaser h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:22px}
+.teaser .illum{font-size:clamp(18px,1.6vw,20px)}
+.ways{list-style:none;margin:0;padding:0;align-self:center}
+.ways li{border-top:1px solid var(--vline);padding:20px 0}
+.ways a{font:600 22px/1.2 var(--display);text-decoration:none;color:var(--vink)}
+.ways a:hover{color:var(--rubric)}
+.ways span{display:block;color:var(--vmute);margin-top:6px}
+@media(max-width:860px){.teaser .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BookSeries","name":"The Holy Constable","author":{"@type":"Person","name":"Guilherme Nunes"},"publisher":{"@type":"Organization","name":"Woodland Fox Publishing"},"hasPart":[
-{"@type":"Book","name":"Until the End of the World","position":1,"bookFormat":["EBook","Paperback"]},
-{"@type":"Book","name":"The Dying Kingdom","position":2},
-{"@type":"Book","name":"The Defender of the Realm","position":3}]}
-</script>
 </head>
 <body>
-
-<style>
-nav{position:sticky;top:0;z-index:10;background:rgba(23,18,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2b2117}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
-nav .mark{font:600 17px/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--vel);text-decoration:none;white-space:nowrap}
-nav .links{display:flex;gap:4px;overflow-x:auto}
-nav .links a{flex:none;color:var(--mute);text-decoration:none;font-size:17px;padding:12px 10px}
-nav .links a:hover{color:var(--gold)}
-@media(max-width:640px){nav .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:12px}nav .links{width:100%;margin-left:-10px}}
-</style>
-<nav aria-label="Site">
-  <div class="wrap">
-    <a class="mark" href="#top">The Holy Constable</a>
-    <div class="links">
-      <a href="#books">The books</a><a href="#nuno">Saint Nuno</a><a href="#years">The years</a><a href="#sources">The chronicles</a><a href="#author">Author</a><a href="#list">Readers' list</a>
-    </div>
-  </div>
-</nav>
-
-<style>
-.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 70% 78%,rgba(214,150,60,.30),transparent 70%),radial-gradient(90% 60% at 20% 0%,rgba(58,16,19,.75),transparent 70%),var(--night)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero .series{font:600 15px/1.2 Cinzel,Georgia,serif;letter-spacing:.14em;color:var(--gold);margin:0 0 18px}
-.hero h1{font-size:clamp(40px,6vw,76px);font-weight:700;background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
-.hero .lede{font-size:clamp(19px,1.8vw,22px);max-width:30em;margin:22px 0 10px}
-.hero .when{color:var(--mute);font-style:italic;margin:0 0 28px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end;padding-bottom:28px;position:relative}
-.trip::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:28px;background:radial-gradient(50% 100% at 50% 0%,rgba(0,0,0,.75),transparent)}
-.trip a{display:block;border-radius:2px;box-shadow:0 30px 50px -20px #000,0 0 0 1px rgba(214,176,106,.25);transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.trip a:nth-child(2){animation-delay:.18s;margin-bottom:22px}.trip a:nth-child(3){animation-delay:.36s}
-.trip img{border-radius:2px;aspect-ratio:5/8;object-fit:cover;width:100%}
-@keyframes rise{to{transform:none}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.trip{max-width:560px}}
-</style>
-<header class="hero band" id="top">
-  <div class="wrap">
-    <div>
-      <p class="series">A novel in five books</p>
-      <h1>The Holy Constable</h1>
-      <p class="lede">The life of Saint Nuno Álvares Pereira and the kingdom he fought for, told close to the chronicles of medieval Portugal.</p>
-      <p class="when">Portugal, 1357 to 1433. By Guilherme Nunes.</p>
-      <div class="ctas">
-        <a class="btn fill" data-buy="1" href="https://www.amazon.ca/s?k=Until+the+End+of+the+World+Guilherme+Nunes">Get Book One</a>
-        <a class="btn" href="#books">See the books</a>
-      </div>
-    </div>
-    <div class="trip" aria-label="The three covers">
-      <a href="#book-1"><img src="img/book1.jpg" width="760" height="1216" alt="Cover of Until the End of the World: two carved tombs in a candlelit abbey church"></a>
-      <a href="#book-2"><img src="img/book2.jpg" width="760" height="1216" alt="Cover of The Dying Kingdom: a torn royal banner of Portugal on a castle wall, a crown and a sealed letter"></a>
-      <a href="#book-3"><img src="img/book3.jpg" width="760" height="1216" alt="Cover of The Defender of the Realm: a painted battle banner on an open plain at dusk, a helmet and a lantern"></a>
-    </div>
+<header class="top"><div class="wrap"><a class="mark" href="/">The Holy Constable</a><nav class="nav" aria-label="Site"><a href="/#books">The books</a><a href="/history">History</a><a href="/companion">Companion</a><a href="/about">Author</a></nav></div></header>
+<header class="hero">
+  <img class="bg" src="/img/art3.jpg" alt="" fetchpriority="high">
+  <div class="in">
+    <p class="kicker">A novel in five books</p>
+    <h1 class="gilt">The Holy Constable</h1>
+    <p class="lede">The life of Saint Nuno Álvares Pereira and the kingdom he fought for, told close to the chronicles of medieval Portugal.</p>
+    <p class="by">By Guilherme Nunes</p>
+    <div class="ctas"><a class="btn fill" data-buy="1" href="https://www.amazon.ca/dp/B0HT749WG5">Get Book One</a><a class="btn" href="#books">See the books</a></div>
   </div>
 </header>
+<div class="shelf" aria-label="The three books so far"><a class="b1" href="/books/until-the-end-of-the-world"><img src="/img/book1.jpg" width="760" height="1216" alt="Cover of Until the End of the World"></a><a class="b2" href="/books/the-dying-kingdom"><img src="/img/book2.jpg" width="760" height="1216" alt="Cover of The Dying Kingdom"></a><a class="b3" href="/books/the-defender-of-the-realm"><img src="/img/book3.jpg" width="760" height="1216" alt="Cover of The Defender of the Realm"></a></div>
 
-<style>
-#books{background:var(--night)}
-.sect-h{font-size:clamp(30px,4vw,48px);color:var(--vel);margin-bottom:12px}
-.sect-p{color:var(--mute);max-width:36em;margin:0 0 clamp(32px,5vw,64px)}
-.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
-.book:nth-of-type(even) .cov{order:2}
-.cov img{border-radius:2px;box-shadow:0 30px 60px -24px #000,0 0 0 1px rgba(214,176,106,.2);width:100%;max-width:420px}
-.book:nth-of-type(even) .cov img{margin-left:auto}
-.num{font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.14em;color:var(--gold);margin:4px 0 14px}
-.book h3{font-size:clamp(30px,3.6vw,46px);color:var(--vel)}
-.hook{font-size:clamp(21px,2vw,25px);font-style:italic;color:#f1dcae;margin:18px 0 18px;max-width:28em}
-.book p.d{margin:0 0 14px;max-width:36em}
-.status{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}
-.tag{font-size:17px;color:var(--mute);font-style:italic}
-.tag b{font-style:normal;font-weight:500;color:var(--vel)}
-@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}.book:nth-of-type(even) .cov{order:0}.cov img{max-width:300px}.book:nth-of-type(even) .cov img{margin-left:0}}
-</style>
-<section class="band" id="books">
-  <div class="wrap">
-    <h2 class="sect-h">The books</h2>
-    <p class="sect-p">Each novel stands on its own, and each follows on from the last. Read them in order.</p>
-
-    <article class="book" id="book-1">
-      <div class="cov"><img src="img/book1.jpg" width="760" height="1216" loading="lazy" alt="Cover of Until the End of the World"></div>
-      <div>
-        <p class="num">Book One</p>
-        <h3>Until the End of the World</h3>
-        <p class="hook">A king who loved a woman the kingdom would not accept.</p>
-        <p class="d">Portugal, 1357. Pedro I comes to the throne two years after his father had Inês de Castro killed at Coimbra. He stammers, hunts, keeps the law hard and his table open, and he has not forgiven anyone.</p>
-        <p class="d">Over ten years he moves her body seventeen leagues to Alcobaça, goes after the three men blamed for her death, and dispenses a justice so personal that his people call him the Executioner. His secretary, Gonçalo Vasques, writes down every case.</p>
-        <p class="d">Two of his sons are called João, one by Inês and one by Teresa, a Galician lady, and the kingdom will remember only one of them. At the far end of the last hall, a boy of six named Nuno Álvares Pereira is asleep.</p>
-        <div class="status">
-          <a class="btn fill" data-buy="1" href="https://www.amazon.ca/s?k=Until+the+End+of+the+World+Guilherme+Nunes">Buy on Amazon</a>
-          <span class="tag"><b>Available now</b> in Kindle and paperback</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="book" id="book-2">
-      <div class="cov"><img src="img/book2.jpg" width="760" height="1216" loading="lazy" alt="Cover of The Dying Kingdom"></div>
-      <div>
-        <p class="num">Book Two</p>
-        <h3>The Dying Kingdom</h3>
-        <p class="hook">Portugal, 1371. The king has married another man's wife.</p>
-        <p class="d">Fernando of Portugal is young, handsome and already pledged to a princess of Aragon. He wants Leonor Teles, the wife of a lord of Beira. When a Lisbon tailor brings the city to the palace gate, the king sends down word that the lady is no wife of his. He marries her anyway. Afterwards, hands are cut off.</p>
-        <p class="d">For twelve years the new queen keeps her place at the centre of a failing kingdom. The wars with Castile go badly. The king's half-brother kills his own secret wife, the queen's sister, on a rumour no one can trace. When Fernando dies in 1383, the kingdom is promised to his daughter, a girl of ten and now Queen of Castile, and the towns begin to refuse her.</p>
-        <p class="d">At the edge of all this stands the Prior's son, Nuno Álvares Pereira, so small when he comes to court that no harness fits him until the Master of Avis lends the one he wore as a child.</p>
-        <div class="status">
-          <a class="btn" href="#list">Get notified</a>
-          <span class="tag"><b>Coming soon</b></span>
-        </div>
-      </div>
-    </article>
-
-    <article class="book" id="book-3">
-      <div class="cov"><img src="img/book3.jpg" width="760" height="1216" loading="lazy" alt="Cover of The Defender of the Realm"></div>
-      <div>
-        <p class="num">Book Three</p>
-        <h3>The Defender of the Realm</h3>
-        <p class="hook">Lisbon, December 1383. The Master of Avis has decided that Andeiro must die, and that he will do it himself.</p>
-        <p class="d">What follows is a kingdom choosing sides. The queen flees the city, the King of Castile crosses the border to claim the crown for his wife, and many of Portugal's lords ride to meet him.</p>
-        <p class="d">Nuno Álvares Pereira, twenty-three years old, goes the other way. Within a year he is holding the open plain at Atoleiros and Lisbon is under siege by land and river. In the spring of 1385, at Coimbra, the question of who should be king is argued out before the whole realm.</p>
-        <div class="status">
-          <a class="btn" href="#list">Get notified</a>
-          <span class="tag"><b>Coming soon</b></span>
-        </div>
-      </div>
-    </article>
-
-    <article class="book" id="book-4" style="grid-template-columns:minmax(0,1fr)">
-      <div>
-        <p class="num">Books Four and Five</p>
-        <p class="d" style="max-width:44em">Aljubarrota, the English alliance, Ceuta, and the road that takes a constable out of the world and into a Carmelite cloister. The series closes with two deaths: Nuno's in April 1431, and the king's in August 1433.</p>
-      </div>
-    </article>
-  </div>
+<section class="band intro">
+  <p>Portugal, 1357 to 1433. A king who could not forgive, a queen the chronicles never forgave, a city that chose its own defender, and a knight’s son who became a saint.<span>Five novels, in order. Three are written.</span></p>
 </section>
 
-<style>
-#nuno{background:linear-gradient(180deg,var(--ox) 0%,var(--ox2) 100%)}
-#nuno .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-#nuno h2{font-size:clamp(32px,4.2vw,52px);color:var(--vel)}
-#nuno .first{font-size:clamp(21px,2vw,24px);color:#f1dcae;margin:20px 0 0}
-#nuno p{margin:0 0 16px;max-width:36em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#5a2a24;margin-top:30px;border:1px solid #5a2a24}
-.facts div{background:var(--ox2);padding:18px 16px}
-.facts b{display:block;font:600 clamp(26px,3vw,36px)/1 Cinzel,Georgia,serif;color:var(--gold);margin-bottom:8px}
-.facts span{font-size:16px;color:var(--mute);line-height:1.35;display:block}
-@media(max-width:860px){#nuno .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="nuno">
-  <div class="wrap">
+<section id="books" aria-label="The books">
+<article class="rung b1">
+  <img class="art" src="/img/art1.jpg" alt="" loading="lazy">
+  <div class="rin">
+    <a class="cov" href="/books/until-the-end-of-the-world"><img src="/img/book1.jpg" width="760" height="1216" loading="lazy" alt="Cover of Until the End of the World"></a>
     <div>
-      <h2>Saint Nuno Álvares Pereira</h2>
-      <p class="first">A prior's illegitimate son who became Constable of Portugal, and then gave it all away.</p>
-    </div>
-    <div>
-      <p>When King Fernando died in 1383, Portugal's crown passed to a girl married to the King of Castile. Most of the great lords accepted it. Nuno, still in his early twenties, took the side of the Master of Avis, Fernando's half-brother, and within two years had won the battles that decided it.</p>
-      <p>He was made Constable at Coimbra in 1385 and commanded at Aljubarrota that August. Decades later he gave away his estates, entered the Carmelite convent he had founded in Lisbon, and died there as a lay brother. The Church canonised him in 2009.</p>
-      <p>The series follows him from a sleeping boy at the end of a king's hall to that cloister, and follows the people around him who made, lost and fought over the kingdom.</p>
-      <div class="facts">
-        <div><b>1384</b><span>Atoleiros, the battle that made his name</span></div>
-        <div><b>1385</b><span>Constable of Portugal, and Aljubarrota</span></div>
-        <div><b>1422</b><span>Enters the Carmo as a lay brother</span></div>
-      </div>
+      <p class="kicker">Book One <span>1357 to 1367</span></p>
+      <h3><a href="/books/until-the-end-of-the-world">Until the End of the World</a></h3>
+      <p class="hook">A king who loved a woman the kingdom would not accept.</p>
+      <div class="status"><a class="btn" href="/books/until-the-end-of-the-world">About the book</a><a class="btn fill" data-buy="1" href="https://www.amazon.ca/dp/B0HT749WG5">Buy on Amazon.ca</a><span class="tag"><b>Available now</b> in Kindle and paperback. Also on <a href="https://www.amazon.com/dp/B0HT749WG5">Amazon.com</a>.</span></div>
     </div>
   </div>
-</section>
-
-<style>
-#years h2{font-size:clamp(30px,4vw,48px)}
-.span{margin:clamp(28px,4vw,48px) 0 12px;position:relative}
-.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-top:8px}
-.track{position:relative;height:56px;background:#211a12;border:1px solid var(--line);border-radius:2px}
-.seg{position:absolute;top:6px;bottom:6px;border-radius:2px;display:flex;align-items:center;padding:0 10px;font:600 14px/1 Cinzel,Georgia,serif;letter-spacing:.04em;color:#24180b;white-space:nowrap;overflow:hidden}
-.seg.b{background:var(--gilt)}.seg.f{background:repeating-linear-gradient(135deg,#3a2e20 0 6px,#2c2318 6px 12px);color:var(--mute);border:1px dashed var(--line)}
-.events{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
-.events li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.events time{font:600 16px/1.5 Cinzel,Georgia,serif;color:var(--gold)}
-.events em{display:block;color:var(--mute);font-size:16px}
-@media(max-width:760px){.events{grid-template-columns:minmax(0,1fr)}.seg{font-size:12px;padding:0 6px}}
-</style>
-<section class="band" id="years">
-  <div class="wrap">
-    <h2>The years</h2>
-    <p class="sect-p" style="margin-bottom:0">Seventy-eight years, from a killing at Coimbra to two deaths in a new dynasty.</p>
-    <div class="span" aria-label="Where each book falls between 1355 and 1433">
-      <div class="track" id="track"></div>
-      <div class="axis"><span>1355</span><span>1385</span><span>1410</span><span>1433</span></div>
+</article>
+<article class="rung b2">
+  <img class="art" src="/img/art2.jpg" alt="" loading="lazy">
+  <div class="rin">
+    <a class="cov" href="/books/the-dying-kingdom"><img src="/img/book2.jpg" width="760" height="1216" loading="lazy" alt="Cover of The Dying Kingdom"></a>
+    <div>
+      <p class="kicker">Book Two <span>1371 to 1383</span></p>
+      <h3><a href="/books/the-dying-kingdom">The Dying Kingdom</a></h3>
+      <p class="hook">Portugal, 1371. The king has married another man’s wife.</p>
+      <div class="status"><a class="btn" href="/books/the-dying-kingdom">About the book</a><span class="tag"><b>Coming soon</b></span></div>
     </div>
-    <ol class="events" id="events"></ol>
   </div>
+</article>
+<article class="rung b3">
+  <img class="art" src="/img/art3.jpg" alt="" loading="lazy">
+  <div class="rin">
+    <a class="cov" href="/books/the-defender-of-the-realm"><img src="/img/book3.jpg" width="760" height="1216" loading="lazy" alt="Cover of The Defender of the Realm"></a>
+    <div>
+      <p class="kicker">Book Three <span>1383 to 1385</span></p>
+      <h3><a href="/books/the-defender-of-the-realm">The Defender of the Realm</a></h3>
+      <p class="hook">Lisbon, December 1383. The Master of Avis has decided that Andeiro must die, and that he will do it himself.</p>
+      <div class="status"><a class="btn" href="/books/the-defender-of-the-realm">About the book</a><span class="tag"><b>Coming soon</b></span></div>
+    </div>
+  </div>
+</article>
+<div class="laters"><div class="later"><p class="kicker">Book Four <span>1385 to about 1390</span></p><p>Aljubarrota, the English alliance, and a royal marriage.</p><p class="tag">In preparation</p></div><div class="later"><p class="kicker">Book Five <span>1390 to 1433</span></p><p>Peace with Castile, Ceuta, and the Constable’s road into the Carmo. The series closes with two deaths: Nuno’s in 1431, and the king’s in 1433.</p><p class="tag">In preparation</p></div></div>
 </section>
 
-<style>
-#sources{background:#120e0a;border-block:1px solid #2b2117}
-#sources .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
-#sources h2{font-size:clamp(30px,4vw,48px)}
-#sources p{max-width:36em;margin:0 0 16px}
-.src{list-style:none;margin:0;padding:0}
-.src li{padding:18px 0;border-top:1px solid var(--line)}
-.src b{display:block;font:600 19px/1.3 Cinzel,Georgia,serif;color:var(--gold);margin-bottom:4px}
-.src span{color:var(--mute)}
-@media(max-width:860px){#sources .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="sources">
+<section class="band vellum teaser">
   <div class="wrap">
     <div>
-      <h2>Written from the chronicles</h2>
-      <p style="margin-top:20px">The events in these novels happened. The people were real, and so are many of the words spoken at the great moments, translated afresh from the medieval Portuguese.</p>
-      <p>What the chronicles leave out, the novels supply: private rooms, thoughts, the conversations no one wrote down. Where a chronicler hedges, the novel hedges with him. Violence is shown as plainly as the chronicles record it, and never invented where they are silent.</p>
-      <p>Every book ends with an Author's Note that sets out what is recorded, what is disputed and what is invented.</p>
+      <p class="kicker">The history behind the novels</p>
+      <h2>A saint who began as a soldier</h2>
+      <p class="illum">Nuno Álvares Pereira was a prior’s son who became Constable of Portugal, won the battles that kept the kingdom its own, and then gave away his lands and entered the Carmelite house he had founded in Lisbon. The Church canonised him in 2009. These novels follow him, and the people around him, through the chronicles that recorded them.</p>
     </div>
-    <ul class="src">
-      <li><b>Fernão Lopes</b><span>Keeper of the royal archive at Lisbon and the great chronicler of these reigns: Pedro, Fernando and João I.</span></li>
-      <li><b>The Estoria de Dom Nuno Álvrez Pereyra</b><span>The early life of the Constable, and the source for much of what is known of his youth and his battles.</span></li>
-      <li><b>Pero López de Ayala</b><span>Chronicler of Juan I of Castile, read alongside Lopes for the other side of the border.</span></li>
+    <ul class="ways">
+      <li><a href="/history">The history</a><span>Saint Nuno, the chronicle of the years, and the sources.</span></li>
+      <li><a href="/companion">The Reader’s Companion</a><span>The royal family tree, a map of the war of 1383 to 1385, and who is who.</span></li>
     </ul>
   </div>
 </section>
-
-<style>
-#author .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-#author h2{font-size:clamp(30px,4vw,48px)}
-#author p{max-width:36em;margin:0 0 16px}
-#author .pub{color:var(--mute);font-style:italic}
-@media(max-width:860px){#author .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="author">
+<section class="band list" id="list">
   <div class="wrap">
-    <h2>Guilherme Nunes</h2>
-    <div>
-      <p>Guilherme Nunes writes historical fiction about medieval Portugal, keeping close to the chronicles of Fernão Lopes. <i>The Holy Constable</i> follows the life of Saint Nuno Álvares Pereira across five books. He lives in Toronto.</p>
-      <p class="pub">Published by Woodland Fox Publishing, Toronto.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-#list{background:radial-gradient(70% 120% at 50% 120%,rgba(214,150,60,.28),transparent 70%),var(--ox2);text-align:center}
-#list h2{font-size:clamp(30px,4vw,48px);background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent}
-#list p{max-width:32em;margin:16px auto 28px}
-form{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:560px;margin:0 auto}
-label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-input[type=email]{flex:1 1 260px;min-height:48px;padding:0 16px;font:17px "EB Garamond",Georgia,serif;color:var(--vel);background:#1a120e;border:1px solid #6a4a2c;border-radius:2px}
-input::placeholder{color:#8f7f66}
-button{cursor:pointer}
-#msg{min-height:1.6em;margin-top:16px;color:#f1dcae;font-style:italic}
-</style>
-<section class="band" id="list">
-  <div class="wrap">
-    <h2>The readers' list</h2>
-    <p>Get an email when Book Two and Book Three are released. Nothing else.</p>
-    <form id="signup" novalidate>
-      <label class="sr" for="email">Email address</label>
-      <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" required>
+    <h2 class="gilt">The readers’ list</h2>
+    <p>One email when each new book is released, and the Reader’s Companion as it grows. Nothing else.</p>
+    <form class="signup" novalidate>
+      <label class="sr" for="email-h">Email address</label>
+      <input type="email" id="email-h" name="email" placeholder="Your email address" autocomplete="email" required>
       <button class="btn fill" type="submit">Join the list</button>
     </form>
-    <p id="msg" role="status"></p>
+    <p class="msg" role="status"></p>
   </div>
 </section>
-
-<style>
-footer{padding:36px max(5vw,16px);border-top:1px solid #2b2117;color:var(--mute);font-size:16px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-</style>
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>© 2026 Guilherme Nunes. All rights reserved.</span>
-    <span>Woodland Fox Publishing, Toronto</span>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/#books">The books</a><a href="/history">History</a><a href="/companion">Companion</a><a href="/about">Author</a></nav>
+    <span>© 2026 Guilherme Nunes. Woodland Fox Publishing, Toronto.</span>
   </div>
 </footer>
-
-<script>
-{
-  /* Set these when the site goes live. */
-  const BUY_BOOK_1 = '';      /* the Amazon product link for Book One */
-  const SIGNUP_URL = '';      /* the form endpoint from your email service */
-
-  if (BUY_BOOK_1) document.querySelectorAll('[data-buy="1"]').forEach(a => a.href = BUY_BOOK_1);
-  document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
-
-  const y0 = 1355, y1 = 1433, pct = y => ((y - y0) / (y1 - y0) * 100);
-  const segs = [
-    {a:1357, b:1367, t:'Book One', c:'b', id:'book-1'},
-    {a:1371, b:1383.8, t:'Book Two', c:'b', id:'book-2'},
-    {a:1383.93, b:1385.3, t:'Three', c:'b', id:'book-3'},
-    {a:1385.3, b:1433, t:'Books Four and Five, to come', c:'f', id:'book-4'}
-  ];
-  document.getElementById('track').innerHTML = segs.map(s => {
-    const w = Math.max(pct(s.b) - pct(s.a), 2.6);
-    return `<a class="seg ${s.c}" href="#${s.id}" style="left:${pct(s.a)}%;width:${w}%;text-decoration:none" title="${s.t}">${s.t}</a>`;
-  }).join('');
-
-  const ev = [
-    ['1355', 'Inês de Castro is killed at Coimbra on the order of King Afonso IV.', 'Book One'],
-    ['1357', 'Her lover, Pedro, becomes king.', 'Book One'],
-    ['1367', 'Pedro dies. His son Fernando succeeds him.', 'Book One'],
-    ['1371', 'Fernando turns from a royal match to Leonor Teles, the wife of a lord of Beira.', 'Book Two'],
-    ['1383', 'Fernando dies. The crown is promised to his daughter, Queen of Castile.', 'Book Two'],
-    ['6 Dec 1383', 'The Master of Avis kills Count Andeiro in the queen’s palace at Lisbon.', 'Book Three'],
-    ['6 Apr 1384', 'Atoleiros. Nuno’s men, on foot, hold the open plain.', 'Book Three'],
-    ['1384', 'Castile lays siege to Lisbon by land and river.', 'Book Three'],
-    ['6 Apr 1385', 'At Coimbra the Master is chosen king, as João I. Nuno is made Constable.', 'Book Three'],
-    ['14 Aug 1385', 'Aljubarrota.', 'Still to come'],
-    ['1422', 'Nuno enters the Carmelite convent in Lisbon.', 'Still to come'],
-    ['Apr 1431', 'Nuno dies at the Carmo.', 'Still to come'],
-    ['Aug 1433', 'King João I dies.', 'Still to come']
-  ];
-  document.getElementById('events').innerHTML = ev.map(e =>
-    `<li><time>${e[0]}</time><span>${e[1]}<em>${e[2]}</em></span></li>`).join('');
-
-  const f = document.getElementById('signup'), m = document.getElementById('msg'), em = document.getElementById('email');
-  f.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    const v = em.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'Enter a full email address, like name@example.com.'; em.focus(); return; }
-    if (!SIGNUP_URL) { m.textContent = 'Sign-up opens when the site goes live.'; return; }
-    try {
-      const r = await fetch(SIGNUP_URL, {method:'POST', body:new FormData(f)});
-      m.textContent = r.ok ? 'You’re on the list. Watch for a confirmation email.' : 'That didn’t go through. Try again in a moment.';
-      if (r.ok) f.reset();
-    } catch (e) { m.textContent = 'That didn’t go through. Check your connection and try again.'; }
-  });
-}
-</script>
+<script src="/js/site.js"></script>
 </body>
 </html>

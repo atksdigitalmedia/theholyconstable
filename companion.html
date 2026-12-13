@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reader’s Companion | The Holy Constable</title>
+<meta name="description" content="A reader’s companion to The Holy Constable: the family tree of the Portuguese royal house, a map of the war of 1383 to 1385, and who is who.">
+<link rel="canonical" href="https://theholyconstable.vercel.app/companion">
+<meta property="og:title" content="The Reader’s Companion | The Holy Constable">
+<meta property="og:description" content="A reader’s companion to The Holy Constable: the family tree of the Portuguese royal house, a map of the war of 1383 to 1385, and who is who.">
+<meta property="og:image" content="https://theholyconstable.vercel.app/img/social.jpg">
+<meta property="og:url" content="https://theholyconstable.vercel.app/companion">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2315110c'/%3E%3Cpath d='M14 5h4v8h8v4h-8v10h-4V17H6v-4h8z' fill='%23d8b26a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<meta name="claude:search" content="Reader companion page for a historical fiction series set in medieval Portugal: a royal family tree, a map of the 1383 to 1385 war with numbered places, and a cast list. Parchment pages with red and blue manuscript colours.">
+<style>
+.ph{text-align:center;background:radial-gradient(60% 90% at 50% 100%,rgba(214,150,60,.22),transparent 70%),var(--night)}
+.ph h1{font-size:clamp(40px,6vw,76px);font-weight:700}
+.ph p{max-width:34em;margin:18px auto 0;color:#e2d1ae;font-size:clamp(19px,1.8vw,22px)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.cp{position:relative;z-index:1}
+.cp>h2{font-size:clamp(30px,4vw,48px);text-align:center}
+.cp>.note{text-align:center;max-width:36em;margin:12px auto 36px;color:var(--vmute);font-style:italic}
+.tree{max-width:1100px;margin:0 auto;text-align:center}
+.gen{display:flex;justify-content:center;position:relative;padding-bottom:26px}
+.gen+.gen::before{content:"";position:absolute;top:-26px;left:50%;height:26px;border-left:2px solid var(--gild)}
+.gen.three,.gen.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:2px solid var(--gild);padding-top:22px;margin-top:0}
+.gen.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:0 auto}
+.branch{display:flex;flex-direction:column;align-items:center;gap:10px}
+.w{margin:0;font-style:italic;color:var(--rubric);font-size:17px}
+.p{background:#fbf3de;border:1px solid var(--vline);box-shadow:0 2px 0 rgba(120,85,40,.15);padding:10px 14px;max-width:300px;width:100%}
+.p b{display:block;font:600 17px/1.25 var(--display)}
+.p i,.p em{display:block;font-size:16px;color:var(--vmute)}
+.p em{font-style:italic;color:var(--rubric)}
+.p.king{border-top:4px solid var(--rubric)}
+.p.saint{border-top:4px solid var(--lapis);background:#fff7e2}
+.p.sub{margin-top:4px;position:relative}
+.p.sub::before{content:"";position:absolute;top:-14px;left:50%;height:12px;border-left:1px dashed var(--gild)}
+.pereira{margin-top:56px;padding-top:40px;border-top:1px solid var(--vline)}
+@media(max-width:760px){.gen.three,.gen.two{grid-template-columns:minmax(0,1fr);border-top:0;padding-top:0}.branch{border-top:2px solid var(--gild);padding-top:16px}}
+.mapw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);max-width:1180px;margin:0 auto;align-items:start}
+.mapw svg{width:100%;height:auto;border:1px solid var(--vline);outline:6px double rgba(158,35,23,.3);outline-offset:-12px;background:#f2e5c6}
+.mapw svg .pl circle{fill:var(--rubric);stroke:#fff6de;stroke-width:2}
+.mapw svg .pl.four circle{fill:var(--lapis)}
+.mapw svg text{font:600 19px/1 Cinzel,Georgia,serif;fill:#2b1e12;paint-order:stroke;stroke:#f4e8cc;stroke-width:5px;stroke-linejoin:round}
+.mapw svg tspan{fill:var(--rubric);font-family:"EB Garamond",Georgia,serif;font-weight:500}
+.mapw svg .land{font-size:28px;letter-spacing:.3em;fill:#7a6141;stroke:none}
+.mapw svg .sea{font:italic 22px "EB Garamond",Georgia,serif;fill:#3c5a58;stroke:none}
+.war{list-style:none;margin:0;padding:0}
+.war li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--vline)}
+.war .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rubric);color:#fff6de;font:600 14px/1 var(--display)}
+.war li:last-child .n{background:var(--lapis)}
+.war b{font:600 17px/1.3 var(--display)}
+.war time{color:var(--rubric);font-style:italic}
+.war p{margin:2px 0 0}
+.war em{font-size:16px;color:var(--vmute)}
+@media(max-width:860px){.mapw{grid-template-columns:minmax(0,1fr)}.mapw svg{max-width:520px;margin:0 auto;display:block}}
+.casts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);max-width:1180px;margin:0 auto}
+.grp h3{font-size:22px;color:var(--rubric);border-bottom:2px solid var(--gild);padding-bottom:8px;margin-bottom:6px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{padding:12px 0;border-bottom:1px solid var(--vline)}
+.grp b{display:block;font:600 18px/1.3 var(--display)}
+.grp span{display:block}
+.grp em{font-size:16px;color:var(--vmute)}
+@media(max-width:760px){.casts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="/">The Holy Constable</a><nav class="nav" aria-label="Site"><a href="/#books">The books</a><a href="/history">History</a><a href="/companion" aria-current="page">Companion</a><a href="/about">Author</a></nav></div></header>
+<header class="band ph">
+  <p class="kicker">For readers</p>
+  <h1 class="gilt">The Reader’s Companion</h1>
+  <p>The royal family, the war of 1383 to 1385 on a map, and who is who, drawn from the same chronicles as the novels.</p>
+  <div class="jump"><a class="btn" href="#tree">Family tree</a><a class="btn" href="#map">The map</a><a class="btn" href="#cast">Who is who</a></div>
+</header>
+
+<section class="band vellum cp" id="tree">
+  <h2>The royal house</h2>
+  <p class="note">The tree shows how things turned out. If you would rather not know yet, start with the map.</p>
+  <div class="tree">
+  <div class="gen"><div class="p king"><b>Afonso IV</b><i>King of Portugal</i></div></div>
+  <div class="gen"><div class="p king"><b>Pedro I</b><i>King 1357 to 1367</i></div></div>
+  <div class="gen three">
+    <div class="branch">
+      <p class="w">with Constança Manuel, his queen</p>
+      <div class="p"><b>Maria</b></div>
+      <div class="p king"><b>Fernando I</b><i>King 1367 to 1383</i><em>married Leonor Teles</em></div>
+      <div class="p sub"><b>Beatriz</b><i>born 1372 or 1373</i><em>Queen of Castile, wife of Juan I</em></div>
+    </div>
+    <div class="branch">
+      <p class="w">with Inês de Castro</p>
+      <div class="p"><b>Prince João</b></div>
+      <div class="p"><b>Prince Dinis</b></div>
+      <div class="p"><b>Princess Beatriz</b></div>
+    </div>
+    <div class="branch">
+      <p class="w">with Teresa, a Galician lady</p>
+      <div class="p king"><b>João, Master of Avis</b><i>King João I, 1385 to 1433</i><em>married Philippa of Lancaster, 1387</em></div>
+      <div class="p sub"><b>Duarte, Pedro, Henrique, Isabel, João, Fernando</b><i>the children of the marriage who lived</i></div>
+      <div class="p sub"><b>Afonso, Count of Barcelos</b><i>born before the marriage</i></div>
+    </div>
+  </div>
+</div>
+<div class="tree pereira">
+  <div class="gen"><div class="p"><b>Álvaro Gonçalves Pereira</b><i>Prior of the Hospital</i><em>with Iria Gonçalves</em></div></div>
+  <div class="gen two">
+    <div class="branch"><div class="p saint"><b>Nuno Álvares Pereira</b><i>1360 to 1431, Constable</i><em>married Leonor de Alvim, 1376</em></div>
+      <div class="p sub"><b>Beatriz Pereira</b><i>married Afonso, Count of Barcelos, João I’s son</i><em>from them, the house of Bragança</em></div></div>
+    <div class="branch"><p class="w">among his brothers</p>
+      <div class="p"><b>Pedro Álvares Pereira</b><i>Prior after their father</i></div>
+      <div class="p"><b>Diogo Álvares Pereira</b></div>
+      <div class="p"><b>Fernão Pereira</b><i>killed at Vila Viçosa, 1384</i></div></div>
+  </div>
+</div>
+
+</section>
+
+<section class="band vellum cp" id="map" style="border-top:1px solid var(--vline)">
+  <h2>The war of 1383 to 1385</h2>
+  <p class="note">The places of Books Two and Three, in the order things happened there.</p>
+  <div class="mapw"><svg viewBox="0 0 700 1053" role="img" aria-label="Map of Portugal and the border with Castile, marking the places of the war of 1383 to 1385">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b49a6c" stroke-width="1.2"/></pattern></defs>
+<rect width="700" height="1053" fill="#cfe0dc" opacity=".55"/><g transform="translate(140,0)">
+<path d="M502.9,1050.5 488.9,1048.2 486.7,1045.9 480.5,1027.7 481.1,1024.4 483.9,1021.3 493.9,1016.1 495.4,1011.8 494.1,1003.9 494.9,999.5 499.8,995.0 511.6,996.0 515.7,990.4 509.2,993.9 505.5,994.0 502.9,991.5 494.0,996.2 492.9,1000.1 493.7,1011.5 492.9,1013.6 487.7,1013.7 483.6,1008.1 475.7,989.7 471.5,985.2 435.9,958.5 426.2,954.3 414.5,946.3 410.9,937.2 420.3,922.1 408.9,933.6 404.4,933.6 409.3,945.2 384.3,935.4 380.5,937.2 386.5,938.8 351.4,939.7 343.6,943.8 338.8,941.4 335.9,928.8 336.9,926.0 334.4,904.9 331.9,899.0 330.9,888.2 322.2,872.9 324.3,864.5 330.5,857.9 334.5,840.3 350.4,825.0 354.4,817.7 360.0,799.1 359.4,793.9 366.5,790.8 372.1,791.7 375.8,790.2 381.0,782.1 391.8,785.8 395.5,785.4 406.5,752.6 404.1,750.8 395.1,752.1 389.8,756.2 383.9,757.0 380.5,753.7 374.7,738.4 370.4,734.7 352.9,709.8 346.8,705.7 350.3,701.3 348.8,696.7 352.8,685.0 359.7,673.5 356.7,669.6 356.4,666.2 357.7,655.5 359.7,650.9 372.9,640.9 377.0,635.6 383.7,634.1 390.8,628.8 391.4,623.2 389.3,619.5 395.7,612.3 402.8,599.0 400.9,595.9 401.9,592.7 401.0,589.0 396.6,583.4 389.5,580.0 380.5,583.3 376.1,581.8 374.4,578.7 376.3,573.1 374.6,569.5 363.5,564.8 361.5,561.9 360.6,554.2 362.5,550.7 351.5,537.4 350.8,529.3 353.4,515.6 352.4,513.7 341.0,508.8 338.4,503.0 333.5,500.5 324.1,490.0 318.1,473.8 349.4,475.3 364.7,472.5 372.4,474.7 395.9,471.1 397.5,467.1 397.0,462.7 399.9,456.0 398.9,450.7 401.1,447.2 405.8,445.0 409.4,439.6 409.8,429.0 412.1,426.4 413.2,418.0 416.4,411.9 405.4,394.2 396.6,391.2 392.7,379.5 396.6,371.2 405.5,366.0 414.0,365.6 416.6,363.7 417.8,358.0 426.2,351.1 428.7,346.6 420.5,336.6 419.7,330.5 426.1,316.8 420.9,307.4 420.6,304.1 425.9,291.9 422.3,271.2 422.6,255.6 425.0,254.9 425.6,252.5 424.9,250.0 419.9,246.8 415.6,235.2 407.6,225.0 407.3,222.6 409.4,216.6 412.4,215.1 421.4,215.8 427.3,213.5 433.1,205.1 434.4,195.7 441.4,189.1 450.2,175.3 462.3,174.7 472.1,170.1 481.5,161.9 486.0,154.6 489.0,154.6 489.0,150.9 497.4,148.3 502.9,138.1 503.4,132.2 514.1,118.4 504.5,107.5 490.9,100.8 477.1,98.4 471.0,102.8 465.4,101.7 463.4,98.7 460.2,86.5 467.9,62.5 460.5,59.6 461.1,48.4 455.6,44.7 453.6,48.7 438.4,50.6 434.0,49.3 428.8,41.4 424.3,40.7 423.4,46.3 420.0,48.3 406.9,48.2 400.0,43.9 391.5,48.5 377.8,40.0 369.9,44.4 370.2,56.1 367.2,60.3 352.2,66.7 342.1,67.3 334.7,74.1 330.8,65.3 324.1,63.0 319.6,69.2 311.0,70.4 308.7,69.1 308.6,67.4 310.8,61.4 303.0,61.1 294.2,56.5 275.7,61.0 273.5,64.3 268.9,64.3 267.5,53.8 264.6,54.9 261.9,62.6 254.8,63.2 246.8,72.1 240.3,73.9 227.8,73.2 228.2,65.8 221.9,62.4 220.3,59.0 220.5,55.5 227.4,44.1 238.2,35.6 240.1,29.9 238.9,27.1 233.9,23.9 226.1,25.9 224.3,24.5 224.2,13.4 221.6,8.7 217.3,11.7 211.0,13.1 203.6,18.5 181.2,22.0 170.8,27.4 162.9,28.0 159.2,31.7 156.6,37.6 144.9,43.4 141.1,49.4 133.0,53.8 128.4,58.5 126.0,57.7 124.0,15.2 134.0,13.1 134.4,9.8 131.0,7.4 135.5,4.8 137.0,0.5 141.9,-4.2 163.2,-19.2 163.7,-26.5 163.0,-27.9 159.6,-25.5 156.0,-18.6 140.0,-11.3 128.0,-10.6 130.1,-19.7 133.0,-16.8 133.9,-18.2 133.4,-26.6 141.9,-26.8 148.4,-35.5 157.8,-42.7 158.8,-45.4 153.1,-45.1 144.0,-39.0 131.5,-38.3 128.0,-40.4 125.0,-48.1 117.1,-50.6 120.9,-54.1 127.8,-55.2 128.9,-51.8 127.0,-50.6 132.4,-48.7 134.0,-49.2 134.2,-55.4 135.3,-56.4 631.0,-56.4 631.0,1052.8 505.3,1052.8 502.9,1050.5Z" fill="#e3d2ad"/><path d="M502.9,1050.5 488.9,1048.2 486.7,1045.9 480.5,1027.7 481.1,1024.4 483.9,1021.3 493.9,1016.1 495.4,1011.8 494.1,1003.9 494.9,999.5 499.8,995.0 511.6,996.0 515.7,990.4 509.2,993.9 505.5,994.0 502.9,991.5 494.0,996.2 492.9,1000.1 493.7,1011.5 492.9,1013.6 487.7,1013.7 483.6,1008.1 475.7,989.7 471.5,985.2 435.9,958.5 426.2,954.3 414.5,946.3 410.9,937.2 420.3,922.1 408.9,933.6 404.4,933.6 409.3,945.2 384.3,935.4 380.5,937.2 386.5,938.8 351.4,939.7 343.6,943.8 338.8,941.4 335.9,928.8 336.9,926.0 334.4,904.9 331.9,899.0 330.9,888.2 322.2,872.9 324.3,864.5 330.5,857.9 334.5,840.3 350.4,825.0 354.4,817.7 360.0,799.1 359.4,793.9 366.5,790.8 372.1,791.7 375.8,790.2 381.0,782.1 391.8,785.8 395.5,785.4 406.5,752.6 404.1,750.8 395.1,752.1 389.8,756.2 383.9,757.0 380.5,753.7 374.7,738.4 370.4,734.7 352.9,709.8 346.8,705.7 350.3,701.3 348.8,696.7 352.8,685.0 359.7,673.5 356.7,669.6 356.4,666.2 357.7,655.5 359.7,650.9 372.9,640.9 377.0,635.6 383.7,634.1 390.8,628.8 391.4,623.2 389.3,619.5 395.7,612.3 402.8,599.0 400.9,595.9 401.9,592.7 401.0,589.0 396.6,583.4 389.5,580.0 380.5,583.3 376.1,581.8 374.4,578.7 376.3,573.1 374.6,569.5 363.5,564.8 361.5,561.9 360.6,554.2 362.5,550.7 351.5,537.4 350.8,529.3 353.4,515.6 352.4,513.7 341.0,508.8 338.4,503.0 333.5,500.5 324.1,490.0 318.1,473.8 349.4,475.3 364.7,472.5 372.4,474.7 395.9,471.1 397.5,467.1 397.0,462.7 399.9,456.0 398.9,450.7 401.1,447.2 405.8,445.0 409.4,439.6 409.8,429.0 412.1,426.4 413.2,418.0 416.4,411.9 405.4,394.2 396.6,391.2 392.7,379.5 396.6,371.2 405.5,366.0 414.0,365.6 416.6,363.7 417.8,358.0 426.2,351.1 428.7,346.6 420.5,336.6 419.7,330.5 426.1,316.8 420.9,307.4 420.6,304.1 425.9,291.9 422.3,271.2 422.6,255.6 425.0,254.9 425.6,252.5 424.9,250.0 419.9,246.8 415.6,235.2 407.6,225.0 407.3,222.6 409.4,216.6 412.4,215.1 421.4,215.8 427.3,213.5 433.1,205.1 434.4,195.7 441.4,189.1 450.2,175.3 462.3,174.7 472.1,170.1 481.5,161.9 486.0,154.6 489.0,154.6 489.0,150.9 497.4,148.3 502.9,138.1 503.4,132.2 514.1,118.4 504.5,107.5 490.9,100.8 477.1,98.4 471.0,102.8 465.4,101.7 463.4,98.7 460.2,86.5 467.9,62.5 460.5,59.6 461.1,48.4 455.6,44.7 453.6,48.7 438.4,50.6 434.0,49.3 428.8,41.4 424.3,40.7 423.4,46.3 420.0,48.3 406.9,48.2 400.0,43.9 391.5,48.5 377.8,40.0 369.9,44.4 370.2,56.1 367.2,60.3 352.2,66.7 342.1,67.3 334.7,74.1 330.8,65.3 324.1,63.0 319.6,69.2 311.0,70.4 308.7,69.1 308.6,67.4 310.8,61.4 303.0,61.1 294.2,56.5 275.7,61.0 273.5,64.3 268.9,64.3 267.5,53.8 264.6,54.9 261.9,62.6 254.8,63.2 246.8,72.1 240.3,73.9 227.8,73.2 228.2,65.8 221.9,62.4 220.3,59.0 220.5,55.5 227.4,44.1 238.2,35.6 240.1,29.9 238.9,27.1 233.9,23.9 226.1,25.9 224.3,24.5 224.2,13.4 221.6,8.7 217.3,11.7 211.0,13.1 203.6,18.5 181.2,22.0 170.8,27.4 162.9,28.0 159.2,31.7 156.6,37.6 144.9,43.4 141.1,49.4 133.0,53.8 128.4,58.5 126.0,57.7 124.0,15.2 134.0,13.1 134.4,9.8 131.0,7.4 135.5,4.8 137.0,0.5 141.9,-4.2 163.2,-19.2 163.7,-26.5 163.0,-27.9 159.6,-25.5 156.0,-18.6 140.0,-11.3 128.0,-10.6 130.1,-19.7 133.0,-16.8 133.9,-18.2 133.4,-26.6 141.9,-26.8 148.4,-35.5 157.8,-42.7 158.8,-45.4 153.1,-45.1 144.0,-39.0 131.5,-38.3 128.0,-40.4 125.0,-48.1 117.1,-50.6 120.9,-54.1 127.8,-55.2 128.9,-51.8 127.0,-50.6 132.4,-48.7 134.0,-49.2 134.2,-55.4 135.3,-56.4 631.0,-56.4 631.0,1052.8 505.3,1052.8 502.9,1050.5Z" fill="url(#hatch)" opacity=".55" stroke="#9c8156" stroke-width="1"/>
+<path d="M377.0,635.6 372.9,640.9 359.7,650.9 358.2,654.2 356.5,668.1 359.7,673.5 352.8,685.0 348.8,696.7 350.3,701.3 346.8,705.7 352.9,709.8 370.4,734.7 374.7,738.4 380.5,753.7 383.9,757.0 389.8,756.2 395.1,752.1 404.1,750.8 406.5,752.6 395.5,785.4 391.8,785.8 381.0,782.1 375.8,790.2 372.1,791.7 366.5,790.8 359.4,793.9 360.0,799.1 354.4,817.7 350.4,825.0 334.5,840.3 330.5,857.9 324.3,864.5 324.1,868.4 322.1,871.0 324.2,878.1 329.9,884.7 330.9,888.2 331.9,899.0 334.4,904.9 336.6,933.1 338.8,941.4 340.9,944.0 339.8,946.6 334.3,943.8 324.7,945.3 307.9,956.2 280.0,977.8 261.2,974.9 259.9,977.1 255.1,974.9 257.2,980.1 248.7,970.5 238.4,964.6 227.9,961.0 211.3,963.0 200.9,959.2 190.2,962.0 175.9,955.4 169.7,954.3 160.8,955.5 154.3,962.0 145.4,962.0 132.4,967.0 129.2,969.9 126.4,968.7 116.6,976.1 111.3,972.6 109.1,973.6 110.9,965.7 121.3,945.7 120.0,940.1 126.0,933.9 128.1,925.6 125.8,919.3 132.2,909.9 135.5,899.0 138.5,877.0 134.0,864.7 137.9,846.5 144.0,844.7 144.7,840.2 136.5,841.7 135.3,838.4 138.2,818.8 137.1,808.0 134.8,803.3 124.1,798.5 128.0,794.6 135.5,777.9 141.5,754.5 138.5,722.1 134.8,714.6 126.5,705.2 117.1,699.1 119.3,696.8 122.6,698.2 128.0,703.0 137.8,707.0 138.0,709.5 144.1,709.3 158.6,713.3 165.8,710.9 157.7,709.8 147.1,704.7 144.7,697.9 146.9,691.4 143.4,688.4 144.0,683.7 141.7,683.3 138.8,689.3 135.9,690.2 140.7,694.6 139.5,699.1 122.5,693.3 115.3,694.6 108.8,702.3 110.0,703.2 101.7,706.8 87.7,708.5 79.7,712.1 75.3,710.9 75.3,707.3 81.2,700.8 82.1,685.9 72.1,664.5 87.8,661.6 93.2,665.7 92.3,661.9 101.2,659.2 105.7,653.0 117.1,643.8 113.1,632.5 114.1,629.7 110.8,629.9 107.1,617.9 117.0,598.7 122.1,594.8 134.0,592.3 142.9,583.2 132.5,590.9 120.0,592.3 118.1,593.9 100.3,625.8 94.3,633.5 93.3,636.6 94.5,650.9 92.5,655.3 76.9,659.1 67.4,658.2 62.1,663.6 50.1,657.2 40.4,657.5 37.5,656.6 38.5,649.6 36.6,637.4 42.7,629.7 47.5,614.5 45.5,596.1 47.5,586.8 57.9,564.5 59.4,551.4 57.4,542.1 49.4,531.1 57.6,532.4 71.0,522.9 73.9,522.6 77.2,525.2 78.9,523.5 75.5,518.7 82.3,509.0 89.1,504.6 95.7,492.7 95.7,485.9 98.4,473.7 127.9,390.1 130.1,387.4 134.2,391.0 140.0,391.3 135.5,386.0 123.8,382.6 122.1,375.9 128.3,361.8 144.6,293.1 145.8,292.0 145.8,297.2 150.8,290.7 153.8,292.0 152.9,287.0 157.8,287.7 160.8,283.1 157.2,279.5 157.6,277.5 166.3,275.3 170.8,271.6 161.0,274.5 156.9,273.1 154.7,266.4 160.2,258.7 158.8,254.8 157.7,260.4 156.6,261.1 155.8,258.6 153.8,262.4 150.2,280.3 144.9,290.8 158.8,226.8 157.2,200.6 159.8,196.9 154.4,195.6 146.9,178.7 147.6,176.2 145.9,163.9 140.2,151.6 139.9,143.8 141.5,137.6 133.4,99.3 133.9,97.2 146.0,94.6 152.9,89.9 133.5,95.0 128.9,93.2 126.2,87.1 127.4,73.2 126.4,67.9 128.0,64.1 143.2,50.4 144.9,43.4 156.6,37.6 159.2,31.7 162.9,28.0 170.8,27.4 181.2,22.0 203.6,18.5 211.0,13.1 217.3,11.7 221.6,8.7 224.2,13.4 224.3,24.5 226.1,25.9 233.9,23.9 238.9,27.1 240.1,29.9 238.2,35.6 227.4,44.1 221.8,52.1 220.3,59.0 221.9,62.4 228.2,65.8 227.8,73.2 240.3,73.9 246.8,72.1 254.8,63.2 261.9,62.6 264.6,54.9 267.5,53.8 268.9,64.3 273.5,64.3 275.7,61.0 294.2,56.5 303.0,61.1 310.8,61.4 308.6,67.4 308.7,69.1 311.0,70.4 319.6,69.2 324.1,63.0 330.8,65.3 334.7,74.1 342.1,67.3 352.2,66.7 367.2,60.3 370.2,56.1 369.9,44.4 375.8,40.3 377.8,40.0 391.5,48.5 400.0,43.9 406.9,48.2 420.0,48.3 423.4,46.3 424.3,40.7 428.8,41.4 434.0,49.3 438.4,50.6 453.6,48.7 455.6,44.7 461.1,48.4 460.5,59.6 467.9,62.5 460.2,86.5 463.4,98.7 465.4,101.7 471.0,102.8 477.1,98.4 490.9,100.8 504.5,107.5 514.1,118.4 503.4,132.2 502.9,138.1 497.4,148.3 489.0,150.9 489.0,154.6 486.0,154.6 481.5,161.9 472.1,170.1 462.3,174.7 450.2,175.3 441.4,189.1 434.4,195.7 433.1,205.1 427.3,213.5 421.4,215.8 412.4,215.1 409.4,216.6 407.3,222.6 407.6,225.0 415.6,235.2 419.9,246.8 424.9,250.0 425.6,252.5 425.0,254.9 422.6,255.6 422.3,271.2 425.9,291.9 420.6,304.1 420.9,307.4 426.1,316.8 419.7,330.5 420.5,336.6 428.7,346.6 426.2,351.1 417.8,358.0 416.6,363.7 414.0,365.6 405.5,366.0 396.6,371.2 392.7,379.5 396.6,391.2 405.4,394.2 416.4,411.9 413.2,418.0 412.1,426.4 409.8,429.0 409.4,439.6 405.8,445.0 401.1,447.2 398.9,450.7 399.9,456.0 397.0,462.7 397.5,467.1 395.9,471.1 372.4,474.7 364.7,472.5 349.4,475.3 318.1,473.8 324.1,490.0 333.5,500.5 338.4,503.0 341.0,508.8 352.4,513.7 353.4,515.6 350.8,529.3 351.5,537.4 362.5,550.7 360.6,554.2 360.4,558.1 363.5,564.8 374.6,569.5 376.3,573.1 374.4,578.7 376.1,581.8 380.5,583.3 385.7,580.5 393.3,581.1 401.0,589.0 401.9,592.7 400.9,595.9 402.8,599.0 395.7,612.3 389.3,619.5 391.4,623.2 390.8,628.8 383.7,634.1 377.0,635.6ZM267.8,982.3 274.2,977.5 275.2,980.1 267.8,984.0 260.3,982.7 260.3,981.3 267.8,982.3ZM103.7,625.9 100.9,633.0 97.2,635.4 99.9,629.4 103.7,625.9Z" fill="#f4e8cc" stroke="#7b5a2e" stroke-width="1.6"/>
+<text class="land" x="460" y="357" text-anchor="middle">CASTILE</text>
+<text class="sea" x="-102" y="808">The Ocean Sea</text>
+<g class="pl"><circle cx="165.4" cy="197.4" r="6"/><text x="175.4" y="202.4" text-anchor="start">Oporto <tspan>5</tspan></text></g><g class="pl"><circle cx="191.5" cy="374.1" r="6"/><text x="201.5" y="379.1" text-anchor="start">Coimbra <tspan>7, 13</tspan></text></g><g class="pl four"><circle cx="119.0" cy="494.4" r="6"/><text x="129.0" y="494.4" text-anchor="start">Aljubarrota <tspan>14</tspan></text></g><g class="pl"><circle cx="153.8" cy="556.5" r="6"/><text x="163.8" y="556.5" text-anchor="start">Santarém <tspan>6</tspan></text></g><g class="pl"><circle cx="71.1" cy="584.7" r="6"/><text x="61.1" y="578.7" text-anchor="end">Torres Vedras <tspan>12</tspan></text></g><g class="pl"><circle cx="107.3" cy="592.2" r="6"/><text x="117.3" y="604.2" text-anchor="start">Alenquer <tspan>3</tspan></text></g><g class="pl"><circle cx="88.5" cy="654.2" r="6"/><text x="78.5" y="652.2" text-anchor="end">Lisbon <tspan>2, 9</tspan></text></g><g class="pl"><circle cx="85.6" cy="665.5" r="6"/><text x="75.6" y="681.5" text-anchor="end">Almada <tspan>10</tspan></text></g><g class="pl"><circle cx="304.6" cy="590.3" r="6"/><text x="314.6" y="586.3" text-anchor="start">Fronteira <tspan>8</tspan></text></g><g class="pl"><circle cx="375.7" cy="624.2" r="6"/><text x="385.7" y="622.2" text-anchor="start">Elvas <tspan>1</tspan></text></g><g class="pl"><circle cx="338.0" cy="643.0" r="6"/><text x="338.0" y="665.0" text-anchor="middle">Vila Viçosa <tspan>11</tspan></text></g><g class="pl"><circle cx="274.2" cy="787.7" r="6"/><text x="284.2" y="792.7" text-anchor="start">Beja <tspan>4</tspan></text></g></g>
+</svg><ol class="war"><li><span class="n">1</span><div><b>Elvas</b> <time>1383</time><p>The royal wedding feast. Nuno brings down a table and walks out.</p><em>Book Two</em></div></li><li><span class="n">2</span><div><b>Lisbon</b> <time>6 Dec 1383</time><p>The Master of Avis kills Count Andeiro.</p><em>Book Three</em></div></li><li><span class="n">3</span><div><b>Alenquer</b> <time>Dec 1383</time><p>The queen leaves Lisbon for her own town.</p><em>Book Three</em></div></li><li><span class="n">4</span><div><b>Beja</b> <time>Dec 1383</time><p>The admiral Lançarote Pessanha is killed by the townspeople.</p><em>Book Three</em></div></li><li><span class="n">5</span><div><b>Oporto</b> <time>Winter 1383 to 1384</time><p>The city declares for the Master.</p><em>Book Three</em></div></li><li><span class="n">6</span><div><b>Santarém</b> <time>Jan 1384</time><p>The King of Castile comes to the queen at Santarém.</p><em>Book Three</em></div></li><li><span class="n">7</span><div><b>Coimbra</b> <time>Feb to Mar 1384</time><p>The queen is arrested and sent to Castile.</p><em>Book Three</em></div></li><li><span class="n">8</span><div><b>Fronteira</b> <time>6 Apr 1384</time><p>Atoleiros. Nuno’s men, on foot, hold the plain near Fronteira.</p><em>Book Three</em></div></li><li><span class="n">9</span><div><b>Lisbon</b> <time>29 May to 3 Sep 1384</time><p>The siege of Lisbon by land and river.</p><em>Book Three</em></div></li><li><span class="n">10</span><div><b>Almada</b> <time>Summer 1384</time><p>Across the Tagus from the besieged city.</p><em>Book Three</em></div></li><li><span class="n">11</span><div><b>Vila Viçosa</b> <time>1384</time><p>Nuno’s brother Fernão Pereira is killed.</p><em>Book Three</em></div></li><li><span class="n">12</span><div><b>Torres Vedras</b> <time>Jan 1385</time><p>A plot against the Master’s life.</p><em>Book Three</em></div></li><li><span class="n">13</span><div><b>Coimbra</b> <time>6 Apr 1385</time><p>The Cortes choose the Master as king.</p><em>Book Three</em></div></li><li><span class="n">14</span><div><b>Aljubarrota</b> <time>14 Aug 1385</time><p>The battle that decides the war.</p><em>Book Four</em></div></li></ol></div>
+</section>
+
+<section class="band vellum cp" id="cast" style="border-top:1px solid var(--vline)">
+  <h2>Who is who</h2>
+  <p class="note">The main figures of the first three books, all of them real.</p>
+  <div class="casts"><div class="grp"><h3>The royal house</h3><ul><li><b>Pedro I</b><span>King of Portugal, 1357 to 1367. Stammers, hunts, keeps a hard justice.</span><em>Book One</em></li><li><b>Inês de Castro</b><span>Killed at Coimbra in 1355. Pedro later swore she had been his wife.</span><em>Book One</em></li><li><b>Fernando I</b><span>Pedro’s heir, king from 1367 to 1383.</span><em>Books One, Two</em></li><li><b>Leonor Teles</b><span>Fernando’s queen, regent after his death.</span><em>Books Two, Three</em></li><li><b>Beatriz of Portugal</b><span>Their daughter, married to the King of Castile in 1383.</span><em>Books Two, Three</em></li><li><b>João, Master of Avis</b><span>Pedro’s son by Teresa. Ruler and defender of the realm, then king.</span><em>Books One to Three</em></li><li><b>Prince João and Prince Dinis</b><span>Pedro’s sons by Inês.</span><em>Books One, Two</em></li></ul></div><div class="grp"><h3>Nuno and his family</h3><ul><li><b>Nuno Álvares Pereira</b><span>Born 1360. Constable of Portugal from 1385.</span><em>Books One to Three</em></li><li><b>Álvaro Gonçalves Pereira</b><span>His father, Prior of the Hospital, counsellor to three kings.</span><em>Books One, Two</em></li><li><b>Iria Gonçalves</b><span>His mother, lady of the bedchamber to Fernando’s daughter.</span><em>Books Two, Three</em></li><li><b>Leonor de Alvim</b><span>His wife, married in 1376.</span><em>Book Two</em></li><li><b>Pedro, Diogo and Fernão Pereira</b><span>His brothers. Two go over to Castile; Fernão dies at Vila Viçosa.</span><em>Books Two, Three</em></li></ul></div><div class="grp"><h3>Court and city</h3><ul><li><b>Gonçalo Vasques</b><span>Pedro’s secretary.</span><em>Book One</em></li><li><b>Maria Teles</b><span>The queen’s sister.</span><em>Book Two</em></li><li><b>Fernão Vasques</b><span>The Lisbon tailor who speaks for the city in 1371.</span><em>Book Two</em></li><li><b>João Fernandes Andeiro</b><span>Count of Ourém, close to the queen. Killed on 6 December 1383.</span><em>Books Two, Three</em></li><li><b>Álvaro Pais</b><span>A Lisbon citizen who counsels the Master.</span><em>Book Three</em></li><li><b>João das Regras</b><span>The Master’s chancellor, who argues his case at Coimbra.</span><em>Book Three</em></li><li><b>Silvestre Esteves</b><span>Lisbon’s proctor, a voice of the city.</span><em>Book Three</em></li></ul></div><div class="grp"><h3>Castile</h3><ul><li><b>Juan I</b><span>King of Castile, Beatriz’s husband, who claims Portugal.</span><em>Books Two, Three</em></li><li><b>Pedro Fernández de Velasco</b><span>His chamberlain and envoy.</span><em>Books Two, Three</em></li></ul></div></div>
+</section>
+<section class="band list" id="list">
+  <div class="wrap">
+    <h2 class="gilt">The readers’ list</h2>
+    <p>One email when each new book is released, and the Reader’s Companion as it grows. Nothing else.</p>
+    <form class="signup" novalidate>
+      <label class="sr" for="email-c">Email address</label>
+      <input type="email" id="email-c" name="email" placeholder="Your email address" autocomplete="email" required>
+      <button class="btn fill" type="submit">Join the list</button>
+    </form>
+    <p class="msg" role="status"></p>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/#books">The books</a><a href="/history">History</a><a href="/companion">Companion</a><a href="/about">Author</a></nav>
+    <span>© 2026 Guilherme Nunes. Woodland Fox Publishing, Toronto.</span>
+  </div>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>
