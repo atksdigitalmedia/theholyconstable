@@ -68,10 +68,10 @@ nav .links a:hover{color:var(--gold)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end;padding-bottom:28px;position:relative}
 .trip::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:28px;background:radial-gradient(50% 100% at 50% 0%,rgba(0,0,0,.75),transparent)}
-.trip a{display:block;border-radius:2px;box-shadow:0 30px 50px -20px #000,0 0 0 1px rgba(214,176,106,.25);transform:translateY(16px);opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.trip a{display:block;border-radius:2px;box-shadow:0 30px 50px -20px #000,0 0 0 1px rgba(214,176,106,.25);transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
 .trip a:nth-child(2){animation-delay:.18s;margin-bottom:22px}.trip a:nth-child(3){animation-delay:.36s}
 .trip img{border-radius:2px;aspect-ratio:5/8;object-fit:cover;width:100%}
-@keyframes rise{to{transform:none;opacity:1}}
+@keyframes rise{to{transform:none}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.trip{max-width:560px}}
 </style>
 <header class="hero band" id="top">
