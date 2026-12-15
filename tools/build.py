@@ -607,11 +607,11 @@ def companion():
 @media(max-width:760px){.casts{grid-template-columns:minmax(0,1fr)}}
 .aljkey{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:0 auto 28px;font-size:17px;color:var(--vmute)}
 .aljkey span{display:inline-flex;align-items:center;gap:8px}.aljkey i{width:20px;height:10px;border-radius:2px;display:inline-block}
-.aljw{--pt:var(--lapis);--cs:var(--rubric);--acc:var(--gild);--ink:var(--vink);--mute:var(--vmute);--line:#d9c49c;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;max-width:1240px;margin:0 auto}
+.aljw{--pt:var(--lapis);--cs:var(--rubric);--acc:var(--gild);--ink:var(--vink);--mute:var(--vmute);--line:#d9c49c;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:36px;max-width:1240px;margin:0 auto}
 .aljw figure{margin:0}
 .aljw svg{width:100%;height:auto;display:block;background:#f2e5c6;border:1px solid var(--vline);outline:4px double rgba(158,35,23,.25);outline-offset:-9px}
 .aljw svg text{font:500 13px "EB Garamond",Georgia,serif;fill:var(--ink)}
-.aljw svg .t{font:600 13px Cinzel,Georgia,serif}
+.aljw svg .t{font-weight:600}
 .aljw svg .m{fill:var(--mute);font-size:12px;font-style:italic}
 .aljw svg .pt{fill:var(--pt)}.aljw svg .cs{fill:var(--cs)}.aljw svg .ac{fill:var(--acc)}
 .aljw .road{stroke:var(--line);stroke-width:10;fill:none;stroke-linecap:round}
