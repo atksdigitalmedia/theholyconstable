@@ -56,9 +56,22 @@ BOOKS = [
              ('Silvestre Esteves', 'Lisbon’s proctor, a voice of the city through the siege.'),
              ('The King of Castile', 'Who crosses the border to claim the crown for his wife.'),
              ('Pedro Fernández de Velasco', 'His chamberlain, before the walls of Lisbon.')]),
+  dict(n=4, word='Four', slug='where-the-banner-stood', title='Where the Banner Stood', cls='b4',
+       art='art4', cover='book4', years='1385 to 1389', status='soon',
+       hook='He held the ground at Aljubarrota. Then he kept paying for it.',
+       cover_alt='A torn banner on a staff in the heather at dusk, with a fallen banner at its foot',
+       desc=[
+        'Portugal, spring 1385. The Cortes at Coimbra have made the Master of Avis king, and Nuno Álvares Pereira his constable. The King of Castile still claims the crown for his wife, and in the summer he crosses the border with an army far larger than any the new king can raise.',
+        'On a Monday in August, on a heath below Aljubarrota, the Portuguese hold their ground. By midnight the King of Castile has reached Santarém, and one of the constable’s brothers lies dead among the Castilians.',
+        'The war goes on for four more years. The constable carries it into Castile and kneels between two rocks at Valverde while his men beg him to send the banner forward. The Duke of Lancaster lands in Galicia to claim Castile, and his daughter Philippa comes to Oporto to marry the King of Portugal. In 1389 the war ends without a battle, in a hall at Monção, where a truce is read aloud and the King of Castile still calls himself King of Portugal.'],
+       cast=[('Nuno Álvares Pereira', 'Constable of Portugal at twenty-five, who holds the ground at Aljubarrota.'),
+             ('João I', 'The Master of Avis, king since the Cortes at Coimbra.'),
+             ('The King of Castile', 'Who still claims the crown for his wife.'),
+             ('Pero López de Ayala', 'A Castilian lord and chronicler, taken prisoner on the field.'),
+             ('The Duke of Lancaster', 'Who lands in Galicia to claim the crown of Castile.'),
+             ('Philippa of Lancaster', 'His daughter, who comes to Oporto to marry the king.')]),
 ]
 LATER = [
-  dict(word='Four', years='1385 to about 1390', text='Aljubarrota, the English alliance, and a royal marriage.'),
   dict(word='Five', years='1390 to 1433', text='Peace with Castile, Ceuta, and the Constable’s road into the Carmo. The series closes with two deaths: Nuno’s in 1431, and the king’s in 1433.'),
 ]
 NAV = [('/#books', 'The books', 'books'), ('/history', 'History', 'history'), ('/companion', 'Companion', 'companion'), ('/about', 'Author', 'about')]
@@ -157,10 +170,10 @@ def home():
 .hero .by{color:var(--mute);font-style:italic;margin-bottom:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){.hero::after{background:linear-gradient(0deg,var(--night) 8%,rgba(21,17,12,.86) 48%,rgba(21,17,12,.25) 100%)}.hero .bg{object-position:62% 20%}.hero .in{padding-top:46vh}}
-.shelf{position:relative;z-index:2;margin:clamp(-200px,-15vw,-110px) auto 0;max-width:820px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:end}
+.shelf{position:relative;z-index:2;margin:clamp(-200px,-15vw,-110px) auto 0;max-width:1040px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:end}
 .shelf a{display:block;box-shadow:0 34px 60px -22px #000,0 0 0 1px rgba(216,178,106,.25);border-radius:2px;transition:transform .3s}
 .shelf a:hover{transform:translateY(-6px)}
-.shelf a:nth-child(2){margin-bottom:24px}
+.shelf a:nth-child(even){margin-bottom:24px}
 .intro{text-align:center}
 .intro p{font-size:clamp(20px,2vw,25px);max-width:32em;margin:0 auto;color:#e9d8b6}
 .intro p span{display:block;margin-top:14px;font-size:18px;color:var(--mute);font-style:italic}
@@ -176,7 +189,7 @@ def home():
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .tag{font-size:17px;color:var(--mute);font-style:italic;margin:0}.tag b{font-style:normal;font-weight:500;color:var(--ink)}
 @media(max-width:640px){.rin{grid-template-columns:minmax(0,1fr)}.rung .cov{max-width:200px}}
-.laters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.laters{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .later{padding:clamp(36px,5vw,64px) max(5vw,16px);border-right:1px solid var(--line);background:var(--night2)}
 .later:last-child{border-right:0}
 .later p{max-width:30em}.later .kicker span{color:var(--mute);letter-spacing:.04em;margin-left:10px}
@@ -202,10 +215,10 @@ def home():
     <div class="ctas"><a class="btn fill" data-buy="1" href="{AMAZON_1}">Get Book One</a><a class="btn" href="#books">See the books</a></div>
   </div>
 </header>
-<div class="shelf" aria-label="The three books so far">{covers}</div>
+<div class="shelf" aria-label="The books so far">{covers}</div>
 
 <section class="band intro">
-  <p>Portugal, 1357 to 1433. A king who could not forgive, a queen the chronicles never forgave, a city that chose its own defender, and a knight’s son who became a saint.<span>Five novels, in order. Three are written.</span></p>
+  <p>Portugal, 1357 to 1433. A king who could not forgive, a queen the chronicles never forgave, a city that chose its own defender, and a knight’s son who became a saint.<span>Five novels, in order. Four are written.</span></p>
 </section>
 
 <section id="books" aria-label="The books">
@@ -241,7 +254,7 @@ def book(i):
     if prev: pn += f'<a class="pn {prev["cls"]}" href="/books/{prev["slug"]}"><span>Book {prev["word"]}</span>{e(prev["title"])}</a>'
     else: pn += '<span></span>'
     if nxt: pn += f'<a class="pn nx {nxt["cls"]}" href="/books/{nxt["slug"]}"><span>Book {nxt["word"]}</span>{e(nxt["title"])}</a>'
-    else: pn += '<a class="pn nx" href="/#books"><span>Books Four and Five</span>In preparation</a>'
+    else: pn += '<a class="pn nx" href="/#books"><span>Book Five</span>In preparation</a>'
     css = '''<style>
 .bh{position:relative;overflow:hidden;background:var(--tone)}
 .bh .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
@@ -287,7 +300,7 @@ def book(i):
 </section>
 <section class="band story">
   <div class="wrap">
-    <div class="d">{desc}<p class="series">{e(b["title"])} is the {["first","second","third"][i]} novel of The Holy Constable, a five-book series on the life of Saint Nuno Álvares Pereira, written close to the medieval chronicles of Fernão Lopes. An Author’s Note sets out what is recorded, what is disputed and what is invented.</p></div>
+    <div class="d">{desc}<p class="series">{e(b["title"])} is the {["first","second","third","fourth","fifth"][i]} novel of The Holy Constable, a five-book series on the life of Saint Nuno Álvares Pereira, written close to the medieval chronicles of Fernão Lopes. An Author’s Note sets out what is recorded, what is disputed and what is invented.</p></div>
     <aside class="cast"><h2>In these pages</h2><ul>{cast}</ul><p class="tag" style="margin-top:18px"><a href="/companion">The full Reader’s Companion</a></p></aside>
   </div>
 </section>
@@ -320,10 +333,12 @@ CHRON = [
     ('29 May to 3 Sep 1384', 'The King of Castile besieges Lisbon by land and river, until plague breaks his camp.'),
     ('1384', 'Nuno’s brother Fernão Pereira is killed at Vila Viçosa.'),
     ('6 Apr 1385', 'At Coimbra the Cortes choose the Master as King João I. Nuno is made Constable.')]),
-  ('Books Four and Five', 'In preparation', None, [
+  ('Book Four', 'Where the Banner Stood', '/books/where-the-banner-stood', [
     ('14 Aug 1385', 'Aljubarrota.'),
     ('9 May 1386', 'The Treaty of Windsor binds Portugal to England.'),
     ('14 Feb 1387', 'João marries Philippa of Lancaster.'),
+    ('Nov 1389', 'The truce of Monção ends the war without a battle.')]),
+  ('Book Five', 'In preparation', None, [
     ('1411', 'Peace with Castile.'),
     ('1415', 'Ceuta is taken. Philippa dies.'),
     ('Apr 1422', 'Nuno enters the Carmelite house in Lisbon.'),
