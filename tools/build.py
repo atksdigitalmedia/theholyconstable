@@ -605,13 +605,34 @@ def companion():
 .grp span{display:block}
 .grp em{font-size:16px;color:var(--vmute)}
 @media(max-width:760px){.casts{grid-template-columns:minmax(0,1fr)}}
+.aljkey{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:0 auto 28px;font-size:17px;color:var(--vmute)}
+.aljkey span{display:inline-flex;align-items:center;gap:8px}.aljkey i{width:20px;height:10px;border-radius:2px;display:inline-block}
+.aljw{--pt:var(--lapis);--cs:var(--rubric);--acc:var(--gild);--ink:var(--vink);--mute:var(--vmute);--line:#d9c49c;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;max-width:1240px;margin:0 auto}
+.aljw figure{margin:0}
+.aljw svg{width:100%;height:auto;display:block;background:#f2e5c6;border:1px solid var(--vline);outline:4px double rgba(158,35,23,.25);outline-offset:-9px}
+.aljw svg text{font:500 13px "EB Garamond",Georgia,serif;fill:var(--ink)}
+.aljw svg .t{font:600 13px Cinzel,Georgia,serif}
+.aljw svg .m{fill:var(--mute);font-size:12px;font-style:italic}
+.aljw svg .pt{fill:var(--pt)}.aljw svg .cs{fill:var(--cs)}.aljw svg .ac{fill:var(--acc)}
+.aljw .road{stroke:var(--line);stroke-width:10;fill:none;stroke-linecap:round}
+.aljw .ptb{fill:var(--pt)}.aljw .csb{fill:var(--cs)}
+.aljw .pts{stroke:var(--pt);fill:none;stroke-width:2.5}
+.aljw .css{stroke:var(--cs);fill:none;stroke-width:2.5}
+.aljw .dash{stroke-dasharray:6 5}
+.aljw .acs{stroke:var(--acc);fill:none;stroke-width:2.5}
+.aljw figcaption{font-size:16px;color:var(--vmute);margin-top:10px;font-style:italic}
+.aljsrc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);max-width:1180px;margin:40px auto 0}
+.aljsrc h3{font-size:22px;color:var(--rubric);border-bottom:2px solid var(--gild);padding-bottom:8px;margin-bottom:6px}
+.aljsrc ul{margin:0;padding-left:20px}.aljsrc li{padding:6px 0}
+@media(max-width:760px){.aljsrc{grid-template-columns:minmax(0,1fr)}}
 </style>
 '''
+    ALJ = open(os.path.join(ROOT, 'tools', 'aljubarrota_plates.html')).read()
     body = f'''<header class="band ph">
   <p class="kicker">For readers</p>
   <h1 class="gilt">The Reader’s Companion</h1>
-  <p>The royal family, the war of 1383 to 1385 on a map, and who is who, drawn from the same chronicles as the novels.</p>
-  <div class="jump"><a class="btn" href="#tree">Family tree</a><a class="btn" href="#map">The map</a><a class="btn" href="#cast">Who is who</a></div>
+  <p>The royal family, the war of 1383 to 1385 on a map, the battle of Aljubarrota, and who is who, drawn from the same chronicles as the novels.</p>
+  <div class="jump"><a class="btn" href="#tree">Family tree</a><a class="btn" href="#map">The map</a><a class="btn" href="#aljubarrota">Aljubarrota</a><a class="btn" href="#cast">Who is who</a></div>
 </header>
 
 <section class="band vellum cp" id="tree">
@@ -624,6 +645,29 @@ def companion():
   <h2>The war of 1383 to 1385</h2>
   <p class="note">The places of Books Two and Three, in the order things happened there.</p>
   <div class="mapw">{svg}<ol class="war">{war}</ol></div>
+</section>
+
+<section class="band vellum cp" id="aljubarrota" style="border-top:1px solid var(--vline)">
+  <h2>Aljubarrota, 14 August 1385</h2>
+  <p class="note">The battle at the heart of Book Four, as Fernão Lopes describes it. North is up in every panel, and the shapes and distances are schematic. Lopes says the ground was open and level, with no hill or valley to help either army.</p>
+  <div class="aljkey"><span><i style="background:var(--lapis)"></i>Portuguese</span><span><i style="background:var(--rubric)"></i>Castilian</span><span><i style="background:var(--gild)"></i>Reconstructed, not stated in the chronicle</span></div>
+  <div class="aljw">{ALJ}</div>
+  <div class="aljsrc">
+    <div><h3>What the chronicle states</h3><ul>
+      <li>The Portuguese first stood across the road facing Leiria.</li>
+      <li>The Castilians went past the Portuguese left toward Aljubarrota, and the whole Portuguese order faced about, the van passing through the rear.</li>
+      <li>The numbers on each side, the doubled Castilian van and the two long crossbow shots between the lines.</li>
+      <li>Pacheco and Egas Coelho coming up from Porto de Mós near the tip of the Castilian right wing.</li>
+      <li>The Castilian wings crowding in behind their van, the van broken like a gate, and the Portuguese wings turning in.</li>
+      <li>The fight lasted under half a short hour, and a small church of Saint George was later built where the constable’s banner stood.</li>
+    </ul></div>
+    <div><h3>What the map has to guess</h3><ul>
+      <li>The line of the Castilian march round the Portuguese position.</li>
+      <li>Which side each Portuguese wing stood on after the turn. Lopes names right and left only for the first order.</li>
+      <li>Which Castilian wing belonged to Alcántara and which to Calatrava.</li>
+      <li>Where the Master of Alcántara’s horsemen came round to the baggage. Lopes says only that they were at the Portuguese backs.</li>
+    </ul></div>
+  </div>
 </section>
 
 <section class="band vellum cp" id="cast" style="border-top:1px solid var(--vline)">
