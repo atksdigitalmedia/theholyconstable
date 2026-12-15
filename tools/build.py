@@ -59,7 +59,7 @@ BOOKS = [
   dict(n=4, word='Four', slug='where-the-banner-stood', title='Where the Banner Stood', cls='b4',
        art='art4', cover='book4', years='1385 to 1389', status='soon',
        hook='He held the ground at Aljubarrota. Then he kept paying for it.',
-       cover_alt='A torn banner on a staff in the heather at dusk, with a fallen banner at its foot',
+       cover_alt='A torn banner on a staff in the heather at dusk, with a fallen banner bearing the red cross of Santiago at its foot',
        desc=[
         'Portugal, spring 1385. The Cortes at Coimbra have made the Master of Avis king, and Nuno Álvares Pereira his constable. The King of Castile still claims the crown for his wife, and in the summer he crosses the border with an army far larger than any the new king can raise.',
         'On a Monday in August, on a heath below Aljubarrota, the Portuguese hold their ground. By midnight the King of Castile has reached Santarém, and one of the constable’s brothers lies dead among the Castilians.',
