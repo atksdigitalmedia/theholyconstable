@@ -70,9 +70,23 @@ BOOKS = [
              ('Pero López de Ayala', 'A Castilian lord and chronicler, taken prisoner on the field.'),
              ('The Duke of Lancaster', 'Who lands in Galicia to claim the crown of Castile.'),
              ('Philippa of Lancaster', 'His daughter, who comes to Oporto to marry the king.')]),
+  dict(n=5, word='Five', slug='the-name-he-kept', title='The Name He Kept', cls='b5',
+       art='art5', cover='book5', years='1390 to 1433', status='soon',
+       hook='The war is won. Now the king’s counsellors say the constable holds half the kingdom.',
+       cover_alt='A folded Welsh cloth and a clay lamp on a chest in a bare stone cell, with a low orange light in the window',
+       desc=[
+        'Portugal, October 1390. King Juan of Castile falls from his horse at Alcalá and dies, and the crown goes to a boy. A truce of fifteen years follows. The constable, who has won the war, finds that the peace is harder to hold.',
+        'At court the counsel runs against him, and the talk is that he holds half the kingdom. At Oporto a settlement makes his vassals the king’s. Then the war comes back. Badajoz is taken for the king while the constable is elsewhere, and at Villalba the mantle is dragged off his back and he rides on in his doublet, under the raised swords of his own men.',
+        'An arbitration at Olivença names a penalty of a hundred thousand marks of gold, and in 1411 the peace is sealed. In 1415 the fleet sails for Ceuta, and at the Fez gate the king gives an order that the constable is on no account to go out.',
+        'Nuno ends his life among the friars of the Carmo, the house he built in Lisbon. He dies in 1431, and the king follows him two years later. Lopes’s chronicle stops in 1411, and for the constable’s last sixteen years the old Life gives about two printed pages. This book is built on those pages.'],
+       cast=[('Nuno Álvares Pereira', 'Constable of Portugal, Count of Barcelos, Ourém and Arraiolos. He dies in 1431, at seventy.'),
+             ('João I', 'The king, until his death at Lisbon on 14 August 1433.'),
+             ('Philippa of Lancaster', 'The queen, until her death in the summer of 1415.'),
+             ('Duarte', 'The king’s heir, who is prince by the last chapters.'),
+             ('Beatriz', 'The constable’s daughter.'),
+             ('The Infante Dinis', 'Son of King Pedro, who lives in Castile and comes in by Sabugal calling himself king.')]),
 ]
 LATER = [
-  dict(word='Five', years='1390 to 1433', text='Peace with Castile, Ceuta, and the Constable’s road into the Carmo. The series closes with two deaths: Nuno’s in 1431, and the king’s in 1433.'),
 ]
 NAV = [('/#books', 'The books', 'books'), ('/history', 'History', 'history'), ('/companion', 'Companion', 'companion'), ('/about', 'Author', 'about')]
 
@@ -170,7 +184,7 @@ def home():
 .hero .by{color:var(--mute);font-style:italic;margin-bottom:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){.hero::after{background:linear-gradient(0deg,var(--night) 8%,rgba(21,17,12,.86) 48%,rgba(21,17,12,.25) 100%)}.hero .bg{object-position:62% 20%}.hero .in{padding-top:46vh}}
-.shelf{position:relative;z-index:2;margin:clamp(-200px,-15vw,-110px) auto 0;max-width:1040px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:end}
+.shelf{position:relative;z-index:2;margin:clamp(-200px,-15vw,-110px) auto 0;max-width:1180px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:end}
 .shelf a{display:block;box-shadow:0 34px 60px -22px #000,0 0 0 1px rgba(216,178,106,.25);border-radius:2px;transition:transform .3s}
 .shelf a:hover{transform:translateY(-6px)}
 .shelf a:nth-child(even){margin-bottom:24px}
@@ -218,11 +232,11 @@ def home():
 <div class="shelf" aria-label="The books so far">{covers}</div>
 
 <section class="band intro">
-  <p>Portugal, 1357 to 1433. A king who could not forgive, a queen the chronicles never forgave, a city that chose its own defender, and a knight’s son who became a saint.<span>Five novels, in order. Four are written.</span></p>
+  <p>Portugal, 1357 to 1433. A king who could not forgive, a queen the chronicles never forgave, a city that chose its own defender, and a knight’s son who became a saint.<span>Five novels, in order. All five are written.</span></p>
 </section>
 
 <section id="books" aria-label="The books">
-{ladder}<div class="laters">{later}</div>
+{ladder}{'<div class="laters">' + later + '</div>' if later else ''}
 </section>
 
 <section class="band vellum teaser">
@@ -254,7 +268,7 @@ def book(i):
     if prev: pn += f'<a class="pn {prev["cls"]}" href="/books/{prev["slug"]}"><span>Book {prev["word"]}</span>{e(prev["title"])}</a>'
     else: pn += '<span></span>'
     if nxt: pn += f'<a class="pn nx {nxt["cls"]}" href="/books/{nxt["slug"]}"><span>Book {nxt["word"]}</span>{e(nxt["title"])}</a>'
-    else: pn += '<a class="pn nx" href="/#books"><span>Book Five</span>In preparation</a>'
+    else: pn += '<a class="pn nx" href="/#books"><span>The series</span>All five books</a>'
     css = '''<style>
 .bh{position:relative;overflow:hidden;background:var(--tone)}
 .bh .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
@@ -338,7 +352,7 @@ CHRON = [
     ('9 May 1386', 'The Treaty of Windsor binds Portugal to England.'),
     ('14 Feb 1387', 'João marries Philippa of Lancaster.'),
     ('Nov 1389', 'The truce of Monção ends the war without a battle.')]),
-  ('Book Five', 'In preparation', None, [
+  ('Book Five', 'The Name He Kept', '/books/the-name-he-kept', [
     ('1411', 'Peace with Castile.'),
     ('1415', 'Ceuta is taken. Philippa dies.'),
     ('Apr 1422', 'Nuno enters the Carmelite house in Lisbon.'),
