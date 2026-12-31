@@ -15,8 +15,9 @@ AMAZON = {
   1: 'https://www.amazon.ca/dp/106971982X',
   2: 'https://www.amazon.ca/dp/1069719838',
   3: 'https://www.amazon.ca/dp/1069719846',
+  4: 'https://www.amazon.ca/dp/1069719854',
 }
-FORMATS = {1: 'in Kindle and paperback', 2: 'in paperback', 3: 'in paperback'}
+FORMATS = {1: 'in Kindle and paperback', 2: 'in paperback', 3: 'in paperback', 4: 'in paperback'}
 
 BOOKS = [
   dict(n=1, word='One', slug='until-the-end-of-the-world', title='Until the End of the World', cls='b1',
@@ -62,7 +63,7 @@ BOOKS = [
              ('The King of Castile', 'Who crosses the border to claim the crown for his wife.'),
              ('Pedro Fernández de Velasco', 'His chamberlain, before the walls of Lisbon.')]),
   dict(n=4, word='Four', slug='where-the-banner-stood', title='Where the Banner Stood', cls='b4',
-       art='art4', cover='book4', years='1385 to 1389', status='soon',
+       art='art4', cover='book4', years='1385 to 1389', status='out',
        hook='He held the ground at Aljubarrota. Then he kept paying for it.',
        cover_alt='A torn banner on a staff in the heather at dusk, with a fallen banner bearing the red cross of Santiago at its foot',
        desc=[
@@ -735,7 +736,7 @@ def about():
 </section>
 <div class="facts">
   <div><b class="gilt">Five</b><span>novels in the series, in order</span></div>
-  <div><b class="gilt">Three</b><span>in print, with two more written</span></div>
+  <div><b class="gilt">Four</b><span>in print, with the fifth written</span></div>
   <div><b class="gilt">1357 to 1433</b><span>the years the series covers</span></div>
 </div>
 '''
