@@ -10,8 +10,13 @@ import json, math, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://theholyconstable.vercel.app'   # change to https://theholyconstable.ca once the domain is live
-AMAZON_1 = 'https://www.amazon.ca/dp/B0HT749WG5'
-AMAZON_1_US = 'https://www.amazon.com/dp/B0HT749WG5'
+# To put a book on sale: set status='out' and add its Amazon.ca link and formats below.
+AMAZON = {
+  1: 'https://www.amazon.ca/dp/106971982X',
+  2: 'https://www.amazon.ca/dp/1069719838',
+  3: 'https://www.amazon.ca/dp/1069719846',
+}
+FORMATS = {1: 'in Kindle and paperback', 2: 'in paperback', 3: 'in paperback'}
 
 BOOKS = [
   dict(n=1, word='One', slug='until-the-end-of-the-world', title='Until the End of the World', cls='b1',
@@ -29,7 +34,7 @@ BOOKS = [
              ('Fernando', 'Pedro’s heir, son of his lawful queen.'),
              ('Nuno Álvares Pereira', 'Six years old, asleep at the far end of the hall.')]),
   dict(n=2, word='Two', slug='the-dying-kingdom', title='The Dying Kingdom', cls='b2',
-       art='art2', cover='book2', years='1371 to 1383', status='soon',
+       art='art2', cover='book2', years='1371 to 1383', status='out',
        hook='Portugal, 1371. The king has married another man’s wife.',
        cover_alt='A torn royal banner of Portugal on a castle wall walk, with a crown and a sealed letter',
        desc=[
@@ -43,7 +48,7 @@ BOOKS = [
              ('The Master of Avis', 'The king’s half-brother, arrested at Évora.'),
              ('Nuno Álvares Pereira', 'The Prior’s son, who wants to live like Galahad.')]),
   dict(n=3, word='Three', slug='the-defender-of-the-realm', title='The Defender of the Realm', cls='b3',
-       art='art3', cover='book3', years='1383 to 1385', status='soon',
+       art='art3', cover='book3', years='1383 to 1385', status='out',
        hook='Lisbon, December 1383. The Master of Avis has decided that Andeiro must die, and that he will do it himself.',
        cover_alt='A painted battle banner on an open plain at dusk, with a helmet and a lantern',
        desc=[
@@ -152,7 +157,7 @@ def write(rel, text):
 
 def buy(b, cls='btn fill'):
     if b['status'] == 'out':
-        return f'<a class="{cls}" data-buy="1" href="{AMAZON_1}">Buy on Amazon.ca</a><span class="tag"><b>Available now</b> in Kindle and paperback. Also on <a href="{AMAZON_1_US}">Amazon.com</a>.</span>'
+        return f'<a class="{cls}" data-buy="{b["n"]}" href="{AMAZON[b["n"]]}">Buy on Amazon.ca</a><span class="tag"><b>Available now</b> {FORMATS[b["n"]]}.</span>'
     return '<a class="btn" href="#list">Get notified</a><span class="tag"><b>Coming soon</b></span>'
 
 # ---------------------------------------------------------------- home
@@ -226,7 +231,7 @@ def home():
     <h1 class="gilt">The Holy Constable</h1>
     <p class="lede">The life of Saint Nuno Álvares Pereira and the kingdom he fought for, told close to the chronicles of medieval Portugal.</p>
     <p class="by">By Guilherme Nunes</p>
-    <div class="ctas"><a class="btn fill" data-buy="1" href="{AMAZON_1}">Get Book One</a><a class="btn" href="#books">See the books</a></div>
+    <div class="ctas"><a class="btn fill" data-buy="1" href="{AMAZON[1]}">Get Book One</a><a class="btn" href="#books">See the books</a></div>
   </div>
 </header>
 <div class="shelf" aria-label="The books so far">{covers}</div>
@@ -730,7 +735,7 @@ def about():
 </section>
 <div class="facts">
   <div><b class="gilt">Five</b><span>novels in the series, in order</span></div>
-  <div><b class="gilt">Three</b><span>written, and the first in print</span></div>
+  <div><b class="gilt">Three</b><span>in print, with two more written</span></div>
   <div><b class="gilt">1357 to 1433</b><span>the years the series covers</span></div>
 </div>
 '''
